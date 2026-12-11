@@ -1,0 +1,97 @@
+.patient-page {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: minmax(100%, auto);
+  overflow-y: auto;
+  background: #eef6fb;
+}
+
+/* left side: image */
+.patient-page::before {
+  content: '';
+  background: url('../assets/hospital.png') center / cover no-repeat;
+}
+
+/* right side: card */
+.patient-card {
+  width: calc(100% - 32px);
+  max-width: 380px;
+  margin: auto;
+  padding: 32px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  background: #fff;
+  border-radius: 16px;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.15);
+  text-align: center;
+}
+.patient-card {
+  padding: 24px;
+  gap: 10px;
+}
+
+.patient-card h1 {
+  margin: 0 0 8px;
+  font-size: 24px;
+  color: #0b4f7c;
+}
+
+.patient-card input {
+  padding: 12px;
+  font-size: 16px;
+  color: #1f2937;
+  background: #fff;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+}
+
+.patient-card input:focus-visible {
+  outline: 2px solid #0284c7;
+}
+
+.patient-card input:disabled {
+  background: #f1f5f9;
+}
+
+.patient-card button {
+  padding: 12px;
+  font-size: 16px;
+  font-weight: 600;
+  color: #fff;
+  background: #0369a1;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.patient-card button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.patient-card button.secondary {
+  color: #0369a1;
+  background: transparent;
+  border: 1px solid #0369a1;
+}
+
+.patient-message {
+  margin: 0;
+  min-height: 20px;
+  color: #334155;
+}
+
+/* mobile: card only */
+@media (max-width: 768px) {
+  .patient-page {
+    grid-template-columns: 1fr;
+  }
+
+  .patient-page::before {
+    display: none;
+  }
+}
