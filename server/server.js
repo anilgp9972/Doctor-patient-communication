@@ -3,7 +3,7 @@ import express from 'express';
 import mongoose from 'mongoose';
 import rateLimit from 'express-rate-limit';
 import otpRoutes from './controller/otp.js';
-import { registerPatient } from './controller/Registration.js';
+import { registerPatient } from './controller/RegistrationPatient.js';
 import { getFullDoctors, bookAppointment } from './controller/appointment.js';
 
 const app = express();
